@@ -9,7 +9,7 @@ The goal is to be able to guide the build: read a design note, ask the right que
 - **Order.** Sections follow the order you'll use them. Virtualization is first because it explains why each wall in Phase 0 exists. Linux basics sit under everything, so dip into that section whenever virtualization material assumes it.
 - **Time.** Estimates assume about 6 hours a week and are rough. Halve them if you skim, double them if you do every exercise.
 - **In this repo.** Each section points to the files where the topic shows up, so you can check your understanding against real work.
-- **Sources.** All links are free. They were written from memory and not opened when this plan was written, so report a dead one and it will be replaced.
+- **Sources.** All links in sections 1 to 7 are free; section 8 marks which books are paid. The links in sections 1 to 7 were written from memory and not opened when this plan was written, so report a dead one and it will be replaced.
 
 ## 1. Virtualization (start here, about 3 weeks)
 
@@ -161,6 +161,35 @@ This is the hard part, which is why it comes last. The final habitat has no Linu
 
 **Check yourself:** explain why `BUILD_PLAN.md` section 3.2 rules out gVisor, Kata and Firecracker for the final habitat, even though Phase 0 uses all of them.
 
+## 8. Books and further reading
+
+These go deeper than the free links above. Each one is here because it speaks to a specific requirement or finding in this project. Read them alongside the section they match; none is needed to finish Phase 0.
+
+Checked on 2026-12-25 against publisher pages, tables of contents, sample chapters or reviews. The books were not read cover to cover. "Free" means the full text is online; the others are paid.
+
+### For the build, in reading order
+
+| Book | Read | Why it's here | Goes with |
+| --- | --- | --- | --- |
+| [Security Engineering, 3rd ed.](https://www.cl.cam.ac.uk/archive/rja14/book.html), Ross Anderson (2020). Free | [Chapter 9](https://www.cl.cam.ac.uk/archive/rja14/Papers/SEv3-ch09.pdf), Multilevel Security | One-way flow, data diodes and covert channels. Explains why acknowledgements leak information backwards, which is the reason for R-L1 | Section 6, `phase0/airlock/` |
+| [Hacking Kubernetes](https://www.oreilly.com/library/view/hacking-kubernetes/9781492081722/ch03.html), Andrew Martin and Michael Hausenblas (2021) | Chapter 3, Container Runtime Isolation | Separate sections on gVisor, Firecracker and Kata, plus the risks of sandboxing. Tool details may be dated | Section 1, `phase0/notes/P0.2` to `P0.4` |
+| [Container Security, 2nd ed.](https://www.oreilly.com/library/view/container-security-second/9798341627697/), Liz Rice (2025) | Chapters 2, 4, 5 and 10 | System calls, namespaces, virtual machines, then seccomp, gVisor, Kata and micro VMs. The contents page doesn't name Firecracker | Sections 1 and 2 |
+| [Building Secure and Reliable Systems](https://google.github.io/building-secure-and-reliable-systems/raw/toc.html), Google (2020). Free | Chapter 5, Design for Least Privilege | Covers multi-party authorization, the idea behind steward approvals (R-L6) | `phase0/airlock/governance.py` |
+| [Command and Control](https://physicstoday.aip.org/reviews/command-and-control-nuclear-weapons-the-damascus-accident-and-the-illusion-of-safety) (review), Eric Schlosser (2013) | Whole book, as narrative | The "always/never" problem: a control that must always work when ordered and never otherwise. Useful for termination (R-O4) | `PRD.md` section 6.3 |
+
+### The case for and against containment
+
+- **Superintelligence**, Nick Bostrom (2014). Chapter 9 covers boxing and tripwires, among other control methods. The PRD already cites chapters 8 and 9. There's a free [reading guide to the chapter](https://www.lesswrong.com/posts/398Swu6jmczzSRvHy/superintelligence-13-capability-control-methods).
+- **[AI: Unexplainable, Unpredictable, Uncontrollable](https://www.routledge.com/AI-Unexplainable-Unpredictable-Uncontrollable/Yampolskiy/p/book/9781032576268)**, Roman Yampolskiy (2024). Section 6.6.4 judges boxing unlikely to succeed. Read it as the strongest challenge to the PRD's section 9.
+
+### One paper to read first
+
+**[AI Containment: A Systems Security Perspective](https://arxiv.org/pdf/2612.10171)**, University of Toronto (December 2026). Free. Closer to this project than any of the books. It recommends hardware-isolated VMs over containers and gVisor, and reports agents in separate microVMs on one host signalling each other through cache timing. It's about today's agents, not an ASI.
+
+**Gap:** a search found papers on seL4 but no dedicated book, so section 7's whitepaper and tutorials remain the path there.
+
+**Check yourself:** use Anderson's chapter 9 to explain why the airlock never sends an acknowledgement inward, then name one channel between two Firecracker VMs on the same host that Phase 0 doesn't test for.
+
 ## At a glance and a suggested schedule
 
 | Topic | Rough time | Where it shows up first |
@@ -172,6 +201,7 @@ This is the hard part, which is why it comes last. The final habitat has no Linu
 | 5. Cloud and Terraform | 7 hours | `phase0/infra/gcp/` |
 | 6. Security ideas | 14 hours | `PRD.md`, `phase0/airlock/` |
 | 7. seL4 path | 6 to 12 months | `BUILD_PLAN.md` |
+| 8. Books and further reading | alongside the rest | `PRD.md`, `phase0/airlock/` |
 
 At about 6 hours a week:
 
